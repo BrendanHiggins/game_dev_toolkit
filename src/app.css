@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --background-rgb: 255, 255, 255;
+  --foreground-rgb: 0, 0, 0;
+  --pb-font-mono: "JetBrains Mono", monospace;
+}
+
+.invert-theme {
+  @apply invert border-neutral-700!;
+
+  & * {
+    @apply bg-neutral-100! border-neutral-400!;
+  }
+}
+
+body {
+  background: rgb(var(--background-rgb));
+  color: rgb(var(--foreground-rgb));
+  font-family: var(--pb-font-mono);
+  font-size: 14px;
+}
+
+@layer components {
+  .sidebar-link {
+    @apply flex items-center px-4 py-3 w-full text-left border-b border-dotted uppercase text-xs tracking-wider bg-white text-black;
+
+    &.active {
+      &:before {
+        @apply content-[''] h-full w-1 mr-2 bg-black;
+      }
+
+      @apply font-bold;
+    }
+
+    &:hover {
+      @apply invert;
+    }
+
+    &:last-child {
+      @apply border-0;
+    }
+  }
+
+  .flex {
+    @apply bg-white;
+  }
+
+  .navbar-link {
+    @apply flex items-center px-4 py-2 text-xs uppercase tracking-wider;
+
+    &.active {
+      @apply bg-black! text-white!;
+    }
+  }
+
+  .tool-header {
+    @apply text-[12px] font-bold uppercase tracking-widest border-dotted border-b w-full pb-2;
+  }
+
+  .card {
+    @apply flex flex-col p-4 border border-black bg-[#FFF];
+
+    & span:first-child {
+      @apply font-black text-[11px] uppercase w-full border-b border-dotted pb-1 mb-2;
+    }
+
+    & span:last-child {
+      @apply text-[11px];
+    }
+  }
+
+  .btn {
+    @apply cursor-pointer bg-white border border-black px-4 py-1.5 text-[11px] font-bold uppercase transition-colors h-8;
+
+    &:hover {
+      @apply invert;
+    }
+  }
+
+  .collapse-transition {
+    @apply flex flex-col gap-2 transition-[max-height,opacity] duration-200 ease-in-out;
+    max-height: 1000px;
+  }
+
+  .collapse-transition.hidden {
+    @apply overflow-hidden;
+    max-height: 0px;
+    opacity: 0;
+  }
+}

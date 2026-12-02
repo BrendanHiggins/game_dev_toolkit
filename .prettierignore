@@ -1,0 +1,13 @@
+# Ignore artifacts and large/generated files
+node_modules
+.vinxi
+.vinxi/build
+.vinxi/cache
+.output
+dist
+build
+coverage
+public/assets
+*.min.js
+*.lock
+.DS_Store

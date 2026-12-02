@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Background Container -->
+  <rect width="512" height="512" rx="112" fill="#1e2022" />
+  
+  <!-- Subtle Blueprint Grid -->
+  <path d="M64 128 H448 M64 256 H448 M64 384 H448 M128 64 V448 M256 64 V448 M384 64 V448" stroke="#26282b" stroke-width="4" stroke-dasharray="8 8" />
+
+  <!-- Outer Isometric Cube Frame -->
+  <!-- Top Face -->
+  <path d="M256 100 L380 170 L256 240 L132 170 Z" fill="#007acc" opacity="0.9" />
+  <!-- Left Face -->
+  <path d="M132 170 L256 240 L256 380 L132 310 Z" fill="#005f9e" />
+  <!-- Right Face -->
+  <path d="M256 240 L380 170 L380 310 L256 380 Z" fill="#004b7d" />
+
+  <!-- Inner Glowing Core Emblem -->
+  <circle cx="256" cy="240" r="28" fill="#ffffff" />
+  <circle cx="256" cy="240" r="14" fill="#007acc" />
+
+  <!-- Accent Cad Vertices -->
+  <circle cx="256" cy="100" r="8" fill="#38bdf8" />
+  <circle cx="380" cy="170" r="8" fill="#38bdf8" />
+  <circle cx="132" cy="170" r="8" fill="#38bdf8" />
+  <circle cx="256" cy="380" r="8" fill="#38bdf8" />
+  <circle cx="132" cy="310" r="8" fill="#38bdf8" />
+  <circle cx="380" cy="310" r="8" fill="#38bdf8" />
+</svg>

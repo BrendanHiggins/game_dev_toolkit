@@ -1,0 +1,167 @@
+@import "./assets/fonts/fonts.css";
+@import "tailwindcss";
+
+@theme {
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+}
+
+/* Unreal Engine DCC Workstation Tokens */
+:root {
+  --bg-main: #191919;
+  --bg-panel: #212121;
+  --bg-panel-header: #141414;
+  --bg-input: #111111;
+  --border-color: #2c2c2c;
+  --accent-color: #0e70c0;
+  --accent-hover: #1485e0;
+  --accent-text: #ffffff;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --ui-size: 13px;
+  --ui-radius: 2px;
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Workspace aliases */
+  --bg-canvas: var(--bg-main);
+  --bg-subtle: var(--bg-panel-header);
+  --bg-surface: var(--bg-panel);
+  --bg-surface-hover: rgba(255, 255, 255, 0.07);
+  --bg-surface-active: rgba(255, 255, 255, 0.12);
+  --border-subtle: var(--border-color);
+  --border-default: var(--border-color);
+  --border-focus: var(--accent-color);
+
+  --accent-primary: var(--accent-color);
+  --accent-primary-hover: #0088e0;
+  --accent-subtle: rgba(0, 122, 204, 0.15);
+
+  --text-primary: var(--text-main);
+  --text-secondary: var(--text-muted);
+  --text-faint: rgba(255, 255, 255, 0.35);
+
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --danger-subtle: rgba(239, 68, 68, 0.15);
+
+  --font-sans: var(--font-main);
+}
+
+/* Base Body & App Reset */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  font-size: var(--ui-size);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app-container,
+.dcc-app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* High-Density Workstation Scrollbars */
+.dcc-scroll,
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4b5563 rgba(0, 0, 0, 0.25);
+}
+
+.dcc-scroll::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dcc-scroll::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+.dcc-scroll::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+.dcc-scroll::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.dcc-scroll::-webkit-scrollbar-corner,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Animation utilities */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Zoomable 2D Viewport Stage */
+.dcc-zoom-stage canvas {
+  max-width: none !important;
+  max-height: none !important;
+  display: block;
+}
+
+.dcc-zoom-pixelated canvas {
+  image-rendering: pixelated !important;
+}
+
+.dcc-checkerboard {
+  background-color: #1e2022;
+  background-image:
+    linear-gradient(45deg, #17181a 25%, transparent 25%),
+    linear-gradient(-45deg, #17181a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #17181a 75%),
+    linear-gradient(-45deg, transparent 75%, #17181a 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+.dcc-checkerboard-sm {
+  background-color: #1e2022;
+  background-image:
+    linear-gradient(45deg, #161719 25%, transparent 25%),
+    linear-gradient(-45deg, #161719 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #161719 75%),
+    linear-gradient(-45deg, transparent 75%, #161719 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+}
+
+.dcc-pixelated {
+  image-rendering: pixelated;
+}
+
+input[type='range'] {
+  accent-color: var(--accent-color);
+}

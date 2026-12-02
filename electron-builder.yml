@@ -1,0 +1,60 @@
+appId: com.gamedev.grabbag
+productName: Game Dev Grab Bag Tools
+
+directories:
+  buildResources: build
+  output: dist
+
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!textures/**'
+
+extraResources:
+  - from: textures
+    to: textures
+    filter:
+      - '**/*'
+
+win:
+  executableName: Game Dev Grab Bag Tools
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  artifactName: ${productName}-Windows-Setup-${version}.${ext}
+
+portable:
+  artifactName: ${productName}-Windows-Portable-${version}.${ext}
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  category: Development;Graphics;Utility;
+  synopsis: Procedural Game Development Texture and Asset Workstation
+  description: High-density desktop tool for game developers to generate procedural skyboxes, seamless tileable textures, noise, splatters, normal maps, gradients, and pixel art.
+  artifactName: ${productName}-Linux-${version}.${ext}
+
+mac:
+  notarize: false
+  artifactName: ${productName}-macOS-${version}.${ext}
