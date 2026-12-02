@@ -531,27 +531,41 @@ function MainWorkstation() {
             A high-performance procedural game development asset workstation featuring a variety of texture tools, audio utilities, and a mini texture painting interface.
           </p>
 
-          <p class="text-[11px] text-[#8b949e] pt-2 border-t border-[#1c1d1f]">
-            Icon by{' '}
-            <a
-              href="https://delapouite.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[#38bdf8] hover:underline"
-            >
-              Delapouite
-            </a>{' '}
-            under{' '}
-            <a
-              href="http://creativecommons.org/licenses/by/3.0/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[#38bdf8] hover:underline"
-            >
-              CC BY 3.0
-            </a>
-            .
-          </p>
+          <div class="flex flex-col gap-1 text-[11px] text-[#8b949e] pt-2 border-t border-[#1c1d1f]">
+            <p>
+              Icon by{' '}
+              <a
+                href="https://delapouite.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#38bdf8] hover:underline"
+              >
+                Delapouite
+              </a>{' '}
+              under{' '}
+              <a
+                href="http://creativecommons.org/licenses/by/3.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#38bdf8] hover:underline"
+              >
+                CC BY 3.0
+              </a>
+              .
+            </p>
+            <p>
+              Bundled textures (Tiny Texture Pack 1, 2 &amp; 3) by{' '}
+              <a
+                href="https://screamingbrainstudios.itch.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#38bdf8] hover:underline"
+              >
+                Screaming Brain Studios
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </Modal>
     </div>

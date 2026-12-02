@@ -1,117 +1,140 @@
-# Game Dev Grab Bag Tools
-
-High-performance desktop procedural texture and game development asset workstation built with **Electron**, **TypeScript**, **SolidJS**, **Three.js**, **Bun**, and **Tailwind CSS v4**.
-
-Featuring a sleek CAD / DCC dark engineering workstation theme (inspired by Fusion 360, Unreal Engine, Blender, and Slip-Sound), native cross-platform desktop distribution, and interactive real-time 3D Three.js viewports.
-
----
-
-## Workspace Structure
-
-The repository workspace contains:
-
-- **[`stuyk.tools.v2-main/`](./stuyk.tools.v2-main/)**: The standalone **Game Dev Grab Bag Tools** desktop workstation application codebase (Electron + SolidJS + Three.js + Bun).
+<div align="center">
+  <img src="./conway-life-glider.png" width="72" height="72" alt="Game Dev Toolkit" />
+  <h1>Game Dev Toolkit</h1>
+  <p>
+    An offline desktop workstation for fast game dev asset work — combining 24 texture, color, and audio utilities with a built-in layered <strong>Texture Paint</strong> editor.
+  </p>
+</div>
 
 ---
 
-## Highlights & Workstation Architecture
+## Why Use Game Dev Toolkit?
 
-- **High-Density DCC / CAD Engineering UI**: Ultra-compact, distraction-free CAD interface. Includes collapsible tool explorer sidebar, live menu bars, bottom telemetry status strip, and multiple selectable workstation themes (`CAD Slate`, `Cyberpunk Cyan`, `Matrix Green`, `OLED Contrast`).
-- **Interactive 3D WebGL Viewports**: Embedded Three.js preview viewports for real-time asset validation, including orbitable 360° skybox panoramas and rotating 3D meshes (Cube, Sphere, Cylinder, Plane) with dynamic directional lighting and specular normal shading.
-- **Fast, Local, and Offline**: 100% client-side desktop processing with zero cloud dependencies, data collection, or network latencies. Pixel and texture algorithms execute directly on typed buffers and canvas contexts.
-- **Native OS Integration**: Native file system save dialogs (`file:save-image`), image imports (`file:open-image`), clipboard bitmap transfers (`clipboard:copy-image`), and window management via Electron IPC.
-- **Cross-Platform Distribution**: Ready-to-package configurations for Windows (`.exe` NSIS installer & standalone portable), macOS, and Linux (`AppImage` & `.deb`).
+Game Dev Toolkit replaces juggling heavy image editors, audio suites, and one-off web utilities for everyday game development tweaks:
 
----
-
-## Tools Catalog
-
-| Tool | Category | Key Capabilities |
-|---|---|---|
-| **Pixelit Studio** | Image & Sprite | Downscale and quantize pixel art with Floyd-Steinberg error diffusion dithering, customizable palette bit-depths, and BCS (brightness, contrast, saturation) color grading. |
-| **Normal Map Gen** | Image & Sprite | Convert heightmaps and diffuse textures into tangent-space normal maps via an optimized Sobel filter, with configurable intensity, channel inversion (DirectX / OpenGL formats), and live 3D lit mesh preview. |
-| **Seamless Tile** | Texture & Material | Transform textures into seamlessly repeating game surfaces using overlapping edge blending and mirror tiling, with 2x2 and 4x4 tiling inspection and live 3D rotating mesh inspection. |
-| **Gradient Gen** | Texture & Material | Author multi-stop linear (8 compass directions) and radial gradients with alpha transparency, color presets (Sunset, Cyberpunk, Ocean, Fire), and high-resolution export. |
-| **Skybox Gen** | Procedural & World | Procedurally synthesize equirectangular space skyboxes and atmospheric panoramas with zenith/horizon gradients, starfields, multi-octave fBm nebulae, water ripples, and an interactive 360° Three.js orbit viewer. |
-| **Noise Synthesizer** | Procedural & World | Multi-layer procedural texture generator combining Simplex, Musgrave fractal, Cellular, and Voronoi noise with layer blending modes (Multiply, Screen, Overlay, Lighter). |
-| **Splatter Gen** | Procedural & World | Seedable pseudo-random procedural blood, ink, and decal splatter generator with chaos tuning, droplet spread controls, radial symmetry axes, and organic hole punching. |
+- **Toolbox + Texture Paint in One Window**: Flip between the modular **Toolbox** and the freehand **Texture Paint** editor from the top-left switcher without losing layers, brush packs, or canvas state.
+- **Seamless `Send To ▾` Workflow**: Paint a texture in Texture Paint, send it straight to **Normal Map Gen**, **Pixel It**, **Seamless Texture Tile**, or **Color Grading (LUT)** — and send edited results right back as a layer.
+- **Interactive 2D & 3D Inspection**: Zoom and pan pixel-accurate 2D viewports (even on tiny `16×16` or `64×64` sprites) and preview materials on real-time rotating 3D meshes (`Cube`, `Sphere`, `Cylinder`, `Plane`) with dynamic lighting.
+- **Fast Drag, Drop, Paste & Export**: Drop images or Photoshop `.abr` brushes directly into the window, paste from your clipboard with `Ctrl+V`, copy results with `Ctrl+C`, and export PNG, WebP, JPEG, `.cube` LUTs, `.json` atlases, or `.wav` / audio clips.
+- **100% Local & Offline**: Every filter, synthesizer, and DSP processor runs locally on your machine with zero accounts, cloud uploads, or telemetry.
 
 ---
 
-## Architecture & Technology Stack
+## Workspaces & Tools
 
-| Layer | Technology | Details |
-|---|---|---|
-| **Runtime & Shell** | Electron 39 | Native desktop windowing, OS IPC, context isolation, and hardware acceleration |
-| **Packaging** | Electron-Builder 26 + Electron-Vite 5 | Multi-platform compilation and packaging for Windows, macOS, and Linux |
-| **Frontend Framework** | SolidJS 1.9 | Ultra-lightweight reactive signals architecture with zero Virtual DOM overhead |
-| **3D Rendering** | Three.js 0.185 | WebGL shaders, OrbitControls, panoramic skybox spheres, and lit normal-mapped primitives |
-| **Styling & Theming** | Tailwind CSS v4 + DCC Tokens | Custom CSS variables for CAD workstation themes and high-density layouts |
-| **Runtime & Tooling** | Bun / Vite 7 / TypeScript 5.9 | Blazing-fast development server, hot module replacement, and strict type safety |
-| **Testing** | Vitest 4 + JSDOM | Comprehensive unit test suite covering math, color spaces, Sobel kernels, tiling, and PRNG algorithms |
+### Texture Paint
 
----
+A lightweight layered raster & brush studio built for sketching sprites, painting masks, weathering textures, and cleaning up assets:
 
-## Quickstart & Desktop Packaging Commands
-
-Navigate to the application directory:
-
-```bash
-cd stuyk.tools.v2-main
-```
-
-Then execute:
-
-```bash
-# Install dependencies
-bun install
-# or
-npm install
-
-# Run in development mode (hot-reloading Electron app)
-bun run dev
-# or
-npm run dev
-
-# Run typechecks across main, preload, and renderer processes
-npm run typecheck
-
-# Run unit test suite (Vitest + JSDOM)
-npm run test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Build production bundle
-npm run build
-
-# Package unpacked desktop application (dist/win-unpacked)
-npm run build:unpack
-
-# Package Windows installer and standalone portable executable
-npm run build:win
-
-# Package macOS application
-npm run build:mac
-
-# Package Linux AppImage and Debian package
-npm run build:linux
-```
+- **Up to 10 Layers**: Independent visibility, lock, opacity, blend modes, duplicate, merge down, reorder, and per-layer thumbnails.
+- **Photoshop `.abr` Brush Support**: Import `.abr` brush libraries alongside built-in soft/hard/textured tips, complete with spacing, flow, angle, size/angle jitter, scatter, texture painting, and a Brush Randomizer.
+- **Tools & Selections**: Brush, Eraser, Contiguous/Layer Flood Fill, Eyedropper, Magic Wand, Select By Color (`RGB` / `Delta E`), Rectangular Marquee with animated marching ants, and Hand/Pan.
+- **Precision View Controls**: Scroll-to-cursor zoom up to `3200%`, optional Aseprite-style pixel grid at high zoom, and multi-step Undo/Redo.
 
 ---
 
-## Quality Assurance & Testing
+### Toolbox
 
-The test suite is located under `stuyk.tools.v2-main/tests/unit/` running on Vitest with JSDOM canvas mocks:
-- `color.test.ts`: Palette quantization, RGB/hex transformations, and brightness/contrast/saturation computations.
-- `normalMap.test.ts`: Sobel filter kernel calculations, DirectX/OpenGL green channel inversion, and vector normalization.
-- `seamless.test.ts`: Linear and cosine edge blending math and mirror wrap bounds.
-- `noise.test.ts`: Procedural Simplex, Voronoi, and Musgrave noise value ranges and determinism.
-- `procedural.test.ts`: Procedural skybox fBm/Worley noise generation, Splatter PRNG distribution, radial symmetry transforms, and seed reproducibility.
+All 24 utilities are organized in a searchable sidebar with collapsible categories:
+
+#### Image Tools
+| Tool | What It Does |
+|---|---|
+| **Pixel It** | Downscale and quantize images into crisp pixel art using adaptive palettes or retro presets (`Game Boy`, `PICO-8`, `NES`, `ENDESGA 32`, `CGA`, `Legacy Quake II LUT`), Floyd-Steinberg / Atkinson / Bayer dithering, structural outlines, and brightness/contrast/saturation gain. |
+| **Normal Map Gen** | Extract tangent-space normal maps from height or diffuse textures via Sobel gradients, with intensity tuning, DirectX/OpenGL Y-flip, and a live 3D lit mesh preview. |
+| **Atlas Generator** | Pack sprites into power-of-two texture atlases using MaxRects shelf packing with alpha trimming, edge extrusion padding, and JSON/CSS coordinate export. |
+| **Image Processor** | Non-destructive image adjustment pipeline with flips, 90° rotations, contrast/brightness/saturation, invert, grayscale, multiply tint, binarization, convolution filters, POT/aspect export, and Undo. |
+| **Image Blend** | Multi-layer compositor with an optional solid color Layer 0, up to 3 image layers with individual blend modes and opacities, plus an optional Luma/Alpha mask layer. |
+| **Overlay Engine** | Stack up to 4 transformed overlay layers (`B–E`) on top of a base texture (`A`) with procedural noise wear, luma masking, color tinting, blend modes, rotation/scale, and one-click layer randomization. |
+| **Bulk Alpha Threshold** | Batch luminance-to-alpha keyer for VFX cards, decals, and sprites — strips dark backgrounds, shapes transparency across a brightness band, and batch exports clean PNGs. |
+| **Seamless Texture Tile** | Remove tiling seams using edge crossfading and mirror blending, backed by `2×2` / `4×4` repeat views and a live 3D mesh preview. |
+| **VRAM Crush** | Preview and quantize textures into compact memory formats (`RGB565`, `RGBA4444`, `8-bit`, `4-bit`) with Bayer dithering and mipmap pyramid VRAM size estimates. |
+| **Channel Packer** | Pack grayscale maps into `R/G/B/A` channels for Unreal ORM or Unity Mask workflows with per-channel invert and fallbacks, or unpack an RGBA texture into 4 separate maps. |
+| **Sprite Slicer** | Slice sprite sheets by grid columns, rows, margin, and padding, preview loop or ping-pong animations, export individual frames, or repack into a horizontal strip. |
+
+#### Procedural
+| Tool | What It Does |
+|---|---|
+| **Gradient Generator** | Design multi-stop linear (8 directions) and radial color/alpha ramps with draggable handles and built-in presets. |
+| **Grunge Overlays** | Generate directional scratches, noise wear, speckle dust, and organic grime overlays for weathering textures and roughness maps. |
+| **Noise Synthesizer** | Blend multi-layer Simplex, Voronoi/Cellular, and Musgrave fractal noise with octave, persistence, lacunarity, and blend-mode controls. |
+| **Splatter Generator** | Create seedable blood, ink, and decal splatters with chaos tuning, droplet spread, radial symmetry, and organic cutouts. |
+
+#### Color Tools
+| Tool | What It Does |
+|---|---|
+| **Color Grading (LUT)** | Adjust exposure, brightness, contrast, saturation, gamma, hue, split toning, and color balance with live preview, and export graded images or `.cube` / HALD LUTs. |
+| **Color Match (LUT)** | Compare an ungraded Before image against an edited After image (or HALD chart) to extract and export a reusable `.cube` or HALD LUT. |
+| **Palette Swapper** | Extract dominant color clusters from sprites using perceptual color distance and remap them to alternate palettes for skins, team colors, or retro themes. |
+
+#### Audio Tools
+| Tool | What It Does |
+|---|---|
+| **Audio Looper** | Find clean zero-crossing loop points, apply equal-power crossfades across loop seams, and audition seamless loops live. |
+| **Audio Cleanup** | Auto-trim leading/trailing silence, normalize peak levels, remove DC offset, add click-free Fade In/Out, reverse clips, and downmix stereo to mono. |
+| **SFX Synth** | Synthesize retro and UI sound effects with oscillator shapes, pitch slides, vibrato, punch, LP/HP filters, game presets (`Click`, `Coin`, `Jump`, `Laser`, `Hit`, `Explosion`, `Power-Up`, `Whoosh`), and WAV export. |
+| **Audio Variants** | Generate randomized pitch, playback rate, lowpass filter, and gain variations from a single sound for footsteps, impacts, and UI feedback. |
+| **Bit Crusher** | Emulate vintage DAC hardware with sample-rate downsampling (down to `500 Hz`), `1–16` bit depth quantization, drive distortion, and wet/dry mix. |
+| **OGG Transcoder** | Resample audio (`11 kHz` to `48 kHz`), downmix channels, and transcode compact game-ready audio files. |
 
 ---
 
 ## Keyboard Shortcuts
 
-- `Ctrl + S` / `Cmd + S`: Export the active tool's canvas to PNG (prompts native save dialog)
-- `Ctrl + C` / `Cmd + C`: Copy the active canvas bitmap directly to the system clipboard
+### Toolbox
+| Shortcut | Action |
+|---|---|
+| `Ctrl+S` / `Cmd+S` | Export active canvas to PNG |
+| `Ctrl+C` / `Cmd+C` | Copy active canvas to clipboard |
+| `Ctrl+V` / `Cmd+V` | Paste clipboard image into active tool |
+| `Drag & Drop` | Load dropped image file into active tool |
+| `Scroll` / `+` / `-` | Zoom 2D viewport |
+| `Drag` | Pan 2D viewport |
+| `0` or `Double-Click` | Fit canvas to viewport |
+| `1` | Reset zoom to `100%` |
+
+### Texture Paint
+| Shortcut | Action |
+|---|---|
+| `B` / `E` / `G` / `I` | Brush / Eraser / Flood Fill / Eyedropper |
+| `W` / `C` / `M` / `H` | Magic Wand / Select By Color / Rect Marquee / Hand Pan |
+| `[` / `]` | Decrease / Increase brush size |
+| `X` / `D` | Swap Foreground & Background / Reset to Black & White |
+| `Space` (hold) | Temporary Hand Pan |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo (also `Ctrl+Shift+Z`) |
+| `Ctrl+A` / `Ctrl+D` | Select All / Deselect |
+| `Delete` / `Backspace` | Clear active selection or layer |
+| `Ctrl+S` / `Ctrl+V` | Export PNG / Paste clipboard image as new layer |
+
+---
+
+## Building & Running from Source
+
+Requires [Bun](https://bun.sh/) (or Node.js + npm):
+
+```bash
+# Install dependencies
+bun install
+
+# Launch the app in development mode
+bun run dev
+
+# Build production bundles
+bun run build
+
+# Package desktop installers / binaries
+bun run build:win      # Windows NSIS setup & portable .exe
+bun run build:mac      # macOS bundle
+bun run build:linux    # Linux AppImage & .deb
+
+# Run unit tests & typechecks
+bun run test
+bun run typecheck
+```
+
+---
+
+## Credits & License
+
+- Application icon (`conway-life-glider.png`) by [Delapouite](https://delapouite.com/) under [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/).
+- Bundled textures (Tiny Texture Pack 1, 2 & 3) by [Screaming Brain Studios](https://screamingbrainstudios.itch.io/).
