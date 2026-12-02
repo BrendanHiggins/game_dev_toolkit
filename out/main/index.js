@@ -40,6 +40,18 @@ function getIndexedTextures() {
   return scanned;
 }
 let mainWindow = null;
+function getAppIconPath() {
+  const candidates = [
+    path.join(__dirname, "../renderer/favicon.png"),
+    path.join(electron.app.getAppPath(), "build/icon.png"),
+    path.join(__dirname, "../../build/icon.png"),
+    path.join(electron.app.getAppPath(), "conway-life-glider.png")
+  ];
+  for (const iconPath of candidates) {
+    if (fs.existsSync(iconPath)) return iconPath;
+  }
+  return void 0;
+}
 function createWindow() {
   mainWindow = new electron.BrowserWindow({
     width: 1360,
@@ -50,6 +62,7 @@ function createWindow() {
     autoHideMenuBar: true,
     backgroundColor: "#2b2d30",
     title: "Game Dev Toolkit",
+    icon: getAppIconPath(),
     webPreferences: {
       preload: path.join(__dirname, "../preload/index.js"),
       sandbox: false,
