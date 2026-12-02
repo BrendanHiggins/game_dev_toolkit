@@ -1,5 +1,5 @@
 appId: com.gamedev.grabbag
-productName: Game Dev Grab Bag Tools
+productName: Game Dev Toolkit
 
 directories:
   buildResources: build
@@ -21,7 +21,7 @@ extraResources:
       - '**/*'
 
 win:
-  executableName: Game Dev Grab Bag Tools
+  executableName: Game Dev Toolkit
   target:
     - target: nsis
       arch:

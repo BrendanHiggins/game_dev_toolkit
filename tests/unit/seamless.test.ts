@@ -24,15 +24,17 @@ describe('makeSeamless', () => {
   it('produces blended matching edges with nonzero overlap', () => {
     const canvas = createCanvas(4, 4);
     const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = 'green';
+    ctx.fillRect(0, 0, 4, 4);
     ctx.fillStyle = 'red';
-    ctx.fillRect(0, 0, 2, 4);
+    ctx.fillRect(0, 0, 1, 4);
     ctx.fillStyle = 'blue';
-    ctx.fillRect(2, 0, 2, 4);
+    ctx.fillRect(3, 0, 1, 4);
 
     makeSeamless(canvas, { overlap: 50, mirror: false });
 
-    const d0 = ctx.getImageData(0, 0, 1, 1).data;
-    const d1 = ctx.getImageData(3, 0, 1, 1).data;
+    const d0 = ctx.getImageData(0, 1, 1, 1).data;
+    const d1 = ctx.getImageData(3, 1, 1, 1).data;
 
     expect(d0[0]).toBeCloseTo(d1[0], 0);
     expect(d0[1]).toBeCloseTo(d1[1], 0);

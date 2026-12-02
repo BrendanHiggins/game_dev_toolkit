@@ -21,15 +21,17 @@ export function makeSeamless(canvas: HTMLCanvasElement, settings: SeamlessSettin
   }
 
   // number of pixels over which we blend from center outwards
-  const bX = (overlap / 100) * w;
-  const bY = (overlap / 100) * h;
+  const bX = (overlap / 100) * (w - 1);
+  const bY = (overlap / 100) * (h - 1);
 
   const img = ctx.getImageData(0, 0, w, h);
   const src = img.data;
   const out = new Uint8ClampedArray(src); // copy
 
-  const halfW = w / 2;
-  const halfH = h / 2;
+  const halfW = Math.floor(w / 2);
+  const halfH = Math.floor(h / 2);
+  const centerX = (w - 1) / 2;
+  const centerY = (h - 1) / 2;
 
   const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -50,7 +52,7 @@ export function makeSeamless(canvas: HTMLCanvasElement, settings: SeamlessSettin
   };
 
   for (let y = 0; y < h; y++) {
-    const dy = Math.abs(y - halfH);
+    const dy = Math.abs(y - centerY);
     let vy = 1;
     if (bY > 0) {
       const t = Math.min(dy / bY, 1);
@@ -58,7 +60,7 @@ export function makeSeamless(canvas: HTMLCanvasElement, settings: SeamlessSettin
     }
 
     for (let x = 0; x < w; x++) {
-      const dx = Math.abs(x - halfW);
+      const dx = Math.abs(x - centerX);
       let hx = 1;
       if (bX > 0) {
         const t = Math.min(dx / bX, 1);
