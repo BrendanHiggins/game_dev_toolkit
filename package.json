@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "description": "High-performance desktop procedural texture and game development asset workstation",
   "main": "./out/main/index.js",
-  "author": "Game Dev Grab Bag Tools",
+  "author": "Game Dev Toolkit <noreply@gamedevtoolkit.local>",
   "license": "MIT",
   "private": true,
   "scripts": {

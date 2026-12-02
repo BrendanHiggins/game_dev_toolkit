@@ -43,6 +43,7 @@ portable:
   artifactName: ${productName}-Windows-Portable-${version}.${ext}
 
 linux:
+  maintainer: Game Dev Toolkit <noreply@gamedevtoolkit.local>
   target:
     - target: AppImage
       arch:
