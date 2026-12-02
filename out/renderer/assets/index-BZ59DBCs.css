@@ -1971,10 +1971,6 @@
     font-size: 14px;
   }
 
-  .text-\[18px\] {
-    font-size: 18px;
-  }
-
   .leading-none {
     --tw-leading: 1;
     line-height: 1;
